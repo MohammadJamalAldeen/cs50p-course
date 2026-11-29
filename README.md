@@ -17,8 +17,8 @@ My solutions and notes as I progress through Harvard's [CS50P](https://cs50.harv
 | 4 | Libraries | ✅ Done |
 | 5 | Unit Tests | ✅ Done |
 | 6 | File I/O | ✅ Done |
-| 7 | Regular Expressions | 🔄 In progress |
-| 8 | Object-Oriented Programming | ⬜ Not started |
+| 7 | Regular Expressions | ✅ Done |
+| 8 | Object-Oriented Programming | 🔄 In progress |
 | 9 | Et Cetera / Final Project | ⬜ Not started |
 
 ---
@@ -77,7 +77,7 @@ My solutions and notes as I progress through Harvard's [CS50P](https://cs50.harv
 - [x] Watch on YouTube
 - [x] Working 9 to 5
 - [x] Regular, um, Expressions
-- [ ] Response Validation
+- [x] Response Validation
 
 ### Week 8 — Object-Oriented Programming
 - [ ] Seasons of Love
@@ -112,4 +112,4 @@ python3 week7/numb3rs/numb3rs.py
 
 ---
 
-*Course: [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/), Harvard/edX (David J. Malan).* 
+*Course: [CS50's Introduction to Programming with Python](https://cs50.harvard.edu/python/), Harvard/edX (David J. Malan).*
