@@ -80,7 +80,7 @@ My solutions and notes as I progress through Harvard's [CS50P](https://cs50.harv
 - [x] Response Validation
 
 ### Week 8 — Object-Oriented Programming
-- [ ] Seasons of Love
+- [x] Seasons of Love
 - [ ] Cookie Jar
 - [ ] CS50 Shirtificate
 
