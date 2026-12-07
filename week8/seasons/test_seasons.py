@@ -1,5 +1,5 @@
 import pytest
-import seasons
+from week8.seasons import seasons
 import datetime
 
 
