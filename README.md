@@ -18,9 +18,9 @@ My solutions and notes as I progress through Harvard's [CS50P](https://cs50.harv
 | 5 | Unit Tests | ✅ Done |
 | 6 | File I/O | ✅ Done |
 | 7 | Regular Expressions | ✅ Done |
-| 8 | Object-Oriented Programming | 🔄 In progress |
-| 9 | Et Cetera / Final Project | ⬜ Not started |
-
+| 8 | Object-Oriented Programming | ✅ Done |
+| 9 | Et Cetera  | ✅ Done |
+| 10 | Final Project | 🔄 In progress |
 ---
 
 ## Checklist
@@ -81,8 +81,8 @@ My solutions and notes as I progress through Harvard's [CS50P](https://cs50.harv
 
 ### Week 8 — Object-Oriented Programming
 - [x] Seasons of Love
-- [ ] Cookie Jar
-- [ ] CS50 Shirtificate
+- [x] Cookie Jar
+- [x] CS50 Shirtificate
 
 ### Week 9 — Et Cetera
 - [ ] Final Project
