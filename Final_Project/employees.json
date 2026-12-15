@@ -1,0 +1,32 @@
+{
+    "ahmad": {
+        "password": "1111",
+        "balance": 20,
+        "credit": 100,
+        "last_reset": "2026-12"
+    },
+    "sara": {
+        "password": "2222",
+        "balance": 80,
+        "credit": 80,
+        "last_reset": "2026-12"
+    },
+    "omar": {
+        "password": "3333",
+        "balance": 120,
+        "credit": 120,
+        "last_reset": "2026-12"
+    },
+    "lina": {
+        "password": "4444",
+        "balance": 60,
+        "credit": 60,
+        "last_reset": "2026-12"
+    },
+    "khaled": {
+        "password": "5555",
+        "balance": 90,
+        "credit": 90,
+        "last_reset": "2026-12"
+    }
+}

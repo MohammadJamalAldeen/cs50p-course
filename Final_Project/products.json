@@ -1,0 +1,12 @@
+{
+  "1": {"name": "Pepsi", "price": 10, "stock": 12},
+  "2": {"name": "Coca-Cola", "price": 10, "stock": 12},
+  "3": {"name": "Water", "price": 4, "stock": 20},
+  "4": {"name": "Cappy Juice", "price": 8, "stock": 10},
+  "5": {"name": "Lay's", "price": 8, "stock": 15},
+  "6": {"name": "Doritos", "price": 9, "stock": 10},
+  "7": {"name": "Snickers", "price": 7, "stock": 14},
+  "8": {"name": "KitKat", "price": 7, "stock": 14},
+  "9": {"name": "Oreo", "price": 6, "stock": 12},
+  "10": {"name": "Nescafe", "price": 12, "stock": 8}
+}
