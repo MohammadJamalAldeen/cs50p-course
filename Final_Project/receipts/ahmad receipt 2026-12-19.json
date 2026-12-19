@@ -1,0 +1,14 @@
+{
+    "Pepsi": {
+        "name": "Pepsi",
+        "price": 10,
+        "quantity": 2,
+        "total": 20
+    },
+    "Coca-Cola": {
+        "name": "Coca-Cola",
+        "price": 10,
+        "quantity": 3,
+        "total": 30
+    }
+}

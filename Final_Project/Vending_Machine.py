@@ -3,6 +3,8 @@ import sys
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+from datetime import datetime
+import os
 
 console = Console()
 
@@ -11,6 +13,10 @@ def main():
     username = sign_in()
     console.print(f" Welcome, [bold green]{username}[/bold green]")
     employees = load_json("employees.json")
+    credits_check(username, employees)
+    with open("employees.json", "w") as f:
+        json.dump(employees, f, indent=4)
+
     products = load_json("products.json")
     balance = employees[username]["balance"]
     credit = employees[username]["credit"]
@@ -20,7 +26,8 @@ def main():
         Panel(
             f"Balance: [bold green]{balance}[/bold green]\n"
             f"Credit: [bold red]{credit}[/bold red]\n"
-            f"Last reset: [bold cyan]{last_reset}[/bold cyan]",
+            f"Last reset: [bold cyan]{last_reset}[/bold cyan]\n rest each [bold "
+            f"green]30[/bold green] days",
             title="info",
         ),
     )
@@ -33,18 +40,48 @@ def main():
     run_shop(username, products, employees)
 
 
-def receipt(username, payments_list):
+def credits_check(username, employees):
+    credit_time = employees[username]["last_reset"]
+    d = datetime.strptime(credit_time, "%Y-%m-%d %H:%M")
+    days = (datetime.now() - d).days
+    if days >= 30:
+        employees[username]["balance"] += employees[username]["credit"]
+        employees[username]["last_reset"] = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    menu_table = Table(title=f"{username} receipt", header_style="bold magenta")
+
+def receipt(username, payments_list):
+    receipt_list = {}
+    today = datetime.now().strftime("%Y-%m-%d")
+
+    menu_table = Table(
+        title=f"[bold green]{username} receipt[/bold green] ",
+        header_style="bold magenta",
+    )
     menu_table.add_column("#", style="cyan", justify="right")
     menu_table.add_column("Name", style="green")
     menu_table.add_column("Price", style="yellow", justify="right")
     menu_table.add_column("quantity", justify="right")
     menu_table.add_column("total", style="yellow", justify="right")
+    for item in payments_list:
+        if item["name"] not in receipt_list:
+            receipt_list[item["name"]] = item
+        else:
+            receipt_list[item["name"]]["quantity"] += 1
 
-
-
-
+    for i, (name, data) in enumerate(receipt_list.items(), start=1):
+        data["total"] = data["quantity"] * data["price"]
+        menu_table.add_row(
+            str(i),
+            data["name"],
+            str(data["price"]),
+            str(data["quantity"]),
+            str(data["total"]),
+        )
+        os.makedirs("receipts", exist_ok=True)
+    with open(f"receipts/{username} receipt {today}.json", "w") as f:
+        json.dump(receipt_list, f, indent=4)
+    print()
+    console.print(menu_table)
 
 
 def run_shop(username, products, employees):
@@ -63,35 +100,47 @@ def run_shop(username, products, employees):
                     products,
                     employees,
                     username,
-            ):
-                products[str(product_number)]["stock"] -= 1
+            ) == "Purchase successful":
+                products[str(product_number)]["stock"] = (
+                    products[str(product_number)]["stock"] - 1
+                )
                 employees[username]["balance"] -= products[str(product_number)]["price"]
                 with open("employees.json", "w") as f:
                     json.dump(employees, f, indent=4)
-                payments.append([products[str(product_number)]["name"]
-                    , products[str(product_number)]["price"]]
-
-                )
+                with open("products.json", "w") as f:
+                    json.dump(products, f, indent=4)
+                payments.append({
+                    "name": products[str(product_number)]["name"],
+                    "price": products[str(product_number)]["price"],
+                    "quantity": 1,
+                })
 
                 print("balance: ", employees[username]["balance"])
                 print("stock: ", products[str(product_number)]["stock"])
 
 
             else:
-                print("check your balance or stock")
+                print(
+                    check_choice(
+                        product_number,
+                        products,
+                        employees,
+                        username,
+                    ),
+                )
                 continue
     receipt(username, payments)
 
 
 def check_choice(number, products, employees, username):
-    if not 1 <= int(number) <= 10 or products[str(number)]["stock"] <= 0 or employees[
-        username
-    ][
-        "balance"
-    ] < products[str(number)]["price"]:
-        return False
+    if not 1 <= int(number) <= 10:
+        return "Invalid product number"
+    elif products[str(number)]["stock"] <= 0:
+        return "Product is out of stock"
+    elif employees[username]["balance"] < products[str(number)]["price"]:
+        return "Insufficient balance"
     else:
-        return True
+        return "Purchase successful"
 
 
 def build_rows(products):
@@ -122,7 +171,7 @@ def show_table(rows):
 
 def load_json(path):
     try:
-        with open(path) as f:
+        with open(path, "r+") as f:
             data = json.load(f)
 
     except FileNotFoundError:
