@@ -14,7 +14,7 @@ pip install -r requirements.txt
 
 ## Run
 ```
-python shop.py
+python .py
 ```
 
 ## Notes
