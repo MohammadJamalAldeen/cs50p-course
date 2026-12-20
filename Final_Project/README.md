@@ -14,7 +14,7 @@ pip install -r requirements.txt
 
 ## Run
 ```
-python .py
+python Vending_Machine.py
 ```
 
 ## Notes
